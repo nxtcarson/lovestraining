@@ -1,0 +1,90 @@
+HTTP/2 302 
+content-type: text/html; charset=utf-8
+content-length: 515
+x-content-type-options: nosniff
+date: Tue, 28 Oct 2025 23:29:15 GMT
+location: /default.aspx?ReturnUrl=https%3a%2f%2fstaru.csod.com%2fui%2ftraining%2fapp%2ftargetUser%2f439303%2ftrainingID%2fde5e1fa2-348b-4691-9ff9-ed65535ef8f8%3fisM6ILT%3dtrue%26isVideoAutoComplete%3dtrue%26isM7Patch2%3dtrue%26isM7Patch3%3dtrue%26isM8%3dtrue%26isSDV%3dtrue%26isIPVPF%3dtrue%26isM9%3dtrue%26isZeroRegNumFix%3dtrue%26isOCSE%3dtrue%26isRFE%3dtrue%26isUFE%3dtrue%26isChildPostWorkAvailFix%3dtrue
+server: edge-ls
+x-robots-tag: noindex
+true_route: /ui/training/app/targetUser/439303/trainingID/de5e1fa2-348b-4691-9ff9-ed65535ef8f8
+true_status: Ok
+correlation_id: 945129f9-b9fb-410e-8f87-9f5e4deafe31
+s-n: 24FB
+p3p: CP="DSP NON CUR ADM HIS OTP OUR DEL NOR IND DEM UNI TAI STA NAV COM SAM PUR DEV PSA PSD"
+pics-label: (pics-1.1 "http://www.icra.org/ratingsv02.html" comment "ICRAonline EN v2.0" l r (nz 1 vz 1 lz 1 oz 1 cz 1) "http://www.rsac.org/ratingsv01.html" l r (n 0 s 0 v 0 l 0))
+permissions-policy: geolocation=()
+strict-transport-security: max-age=156768000; includeSubdomains; preload
+x-kong-upstream-status: 302
+vary: Origin
+access-control-allow-credentials: true
+x-kong-upstream-latency: 11
+x-kong-proxy-latency: 8
+x-xss-protection: 1; mode=block
+x-cache: Miss from cloudfront
+via: 1.1 5f7d374d92b73172fce43b7879076d1c.cloudfront.net (CloudFront)
+x-amz-cf-pop: HIO52-P4
+x-amz-cf-id: Xy0RvlwmHJZa4NG9-wWxma_u8F1IDObhKGksYaiI__EJRep7E4Id6Q==
+
+HTTP/2 302 
+content-type: text/html; charset=utf-8
+content-length: 538
+x-content-type-options: nosniff
+date: Tue, 28 Oct 2025 23:29:15 GMT
+cache-control: no-cache, no-store, must-revalidate
+pragma: no-cache
+expires: -1
+location: /login/render.aspx?id=defaultclp&ReturnUrl=https%3a%2f%2fstaru.csod.com%2fui%2ftraining%2fapp%2ftargetUser%2f439303%2ftrainingID%2fde5e1fa2-348b-4691-9ff9-ed65535ef8f8%3fisM6ILT%3dtrue%26isVideoAutoComplete%3dtrue%26isM7Patch2%3dtrue%26isM7Patch3%3dtrue%26isM8%3dtrue%26isSDV%3dtrue%26isIPVPF%3dtrue%26isM9%3dtrue%26isZeroRegNumFix%3dtrue%26isOCSE%3dtrue%26isRFE%3dtrue%26isUFE%3dtrue%26isChildPostWorkAvailFix%3dtrue
+server: edge-ls
+x-robots-tag: noindex
+x-frame-options: SAMEORIGIN
+set-cookie: ASP.NET_SessionId=xaht4p214pfftpvbnt52x0ta; path=/; secure; HttpOnly; SameSite=None; SameSite=None
+true_route: /default.aspx
+true_status: Ok
+correlation_id: 60fcd40d-af8a-4882-91c2-b87b72c3e120
+s-n: 2BEH
+p3p: CP="DSP NON CUR ADM HIS OTP OUR DEL NOR IND DEM UNI TAI STA NAV COM SAM PUR DEV PSA PSD"
+pics-label: (pics-1.1 "http://www.icra.org/ratingsv02.html" comment "ICRAonline EN v2.0" l r (nz 1 vz 1 lz 1 oz 1 cz 1) "http://www.rsac.org/ratingsv01.html" l r (n 0 s 0 v 0 l 0))
+permissions-policy: geolocation=()
+strict-transport-security: max-age=156768000; includeSubdomains; preload
+x-kong-upstream-status: 302
+vary: Origin
+access-control-allow-credentials: true
+x-kong-upstream-latency: 8
+x-kong-proxy-latency: 7
+x-xss-protection: 1; mode=block
+x-cache: Miss from cloudfront
+via: 1.1 5f7d374d92b73172fce43b7879076d1c.cloudfront.net (CloudFront)
+x-amz-cf-pop: HIO52-P4
+x-amz-cf-id: DokvLPbCJ2mzdxmuo_j1cqQ7PP1QAUeN-ZO2_kHIJYfgRQz3pO2fJw==
+
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+content-length: 19093
+x-content-type-options: nosniff
+vary: Accept-Encoding
+vary: Origin
+date: Tue, 28 Oct 2025 23:29:16 GMT
+cache-control: private
+server: edge-ls
+x-robots-tag: noindex
+x-xss-protection: 1; mode=block
+set-cookie: ASP.NET_SessionId=uyo01nfaqabqsexzc5khbvxf; path=/; secure; HttpOnly; SameSite=None; SameSite=None
+set-cookie: loginCyberU_LogoutRedirectUrl=; expires=Mon, 27-Oct-2025 23:29:15 GMT; path=/; HttpOnly; SameSite=None
+set-cookie: CYBERU_backUrl=http://staru.csod.com/login/render.aspx?id=defaultclp&ReturnUrl=https%3a%2f%2fstaru.csod.com%2fui%2ftraining%2fapp%2ftargetUser%2f439303%2ftrainingID%2fde5e1fa2-348b-4691-9ff9-ed65535ef8f8%3fisM6ILT%3dtrue%26isVideoAutoComplete%3dtrue%26isM7Patch2%3dtrue%26isM7Patch3%3dtrue%26isM8%3dtrue%26isSDV%3dtrue%26isIPVPF%3dtrue%26isM9%3dtrue%26isZeroRegNumFix%3dtrue%26isOCSE%3dtrue%26isRFE%3dtrue%26isUFE%3dtrue%26isChildPostWorkAvailFix%3dtrue; expires=Wed, 29-Oct-2025 23:29:15 GMT; path=/; secure; HttpOnly; SameSite=None
+true_route: /login/render.aspx
+true_status: Ok
+correlation_id: 158915ed-a5c1-4fd3-a16a-d926f47781d5
+s-n: 24FB
+p3p: CP="DSP NON CUR ADM HIS OTP OUR DEL NOR IND DEM UNI TAI STA NAV COM SAM PUR DEV PSA PSD"
+pics-label: (pics-1.1 "http://www.icra.org/ratingsv02.html" comment "ICRAonline EN v2.0" l r (nz 1 vz 1 lz 1 oz 1 cz 1) "http://www.rsac.org/ratingsv01.html" l r (n 0 s 0 v 0 l 0))
+permissions-policy: geolocation=()
+strict-transport-security: max-age=156768000; includeSubdomains; preload
+x-kong-upstream-status: 200
+access-control-allow-credentials: true
+x-kong-upstream-latency: 69
+x-kong-proxy-latency: 0
+x-cache: Miss from cloudfront
+via: 1.1 5f7d374d92b73172fce43b7879076d1c.cloudfront.net (CloudFront)
+x-amz-cf-pop: HIO52-P4
+x-amz-cf-id: jtTElgl87iocyBNQnIVUxJI2ZCyXj0x7tqp8WjyTRE4S_8_YUZtIpw==
+

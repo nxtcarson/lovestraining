@@ -1,0 +1,282 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Welcome - Realize Your Potential: Cornerstone</title>
+    <link rel="stylesheet" href="./node_modules/player-core-ui/assets/csod-icons.css?ver=638972657559827691">
+    <link rel="stylesheet" href="./pages/render.styles.css?ver=638972657559827691">
+    <link rel="stylesheet" href="./node_modules/player-theming/theme.css?ver=638972657559827691">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+        .loader-container {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.7); /* Semi-transparent background */
+            z-index: 9999;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3; /* Light grey border */
+            border-top: 4px solid #3498db; /* Blue border for animation */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite; /* Animation for spinning */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-top: -25px; /* Center vertically */
+            margin-left: -25px; /* Center horizontally */
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <script type="text/javascript">
+        var SERVICE_URL_SERVICE_BASE_OVERRIDE = "https://us.api.csod.com/"
+       
+        var cultureCookie = "en-US"
+        var corpMappingCookie =  ""
+        var timeLeft;
+
+        //This function redirect users to CSOD default clp page if services returns any error.
+
+        function setCookie(cname, cvalue, exdays) {
+            //debugger;
+            if (cvalue == "") {
+                return;
+            }
+            const d = new Date();
+            d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+            let expires = "expires=" + d.toUTCString();
+            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+        }
+        function delete_cookie(name) {
+            document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+        }
+
+        /*
+         Deleting existing cookies to get new value everytime for each load to 
+         */
+
+        //delete_cookie("loginCyberU_LogoutRedirectUrl");
+        //delete_cookie("CYBERU_backUrl");
+        delete_cookie("CYBERU_lastculture");
+        delete_cookie("CYBERU_CorpHostAlias");
+        /*
+         Creating cookies using JS which can be use with HTTPS protocol
+         */
+
+        //setCookie("loginCyberU_LogoutRedirectUrl", loginCookie, 30);
+        //setCookie("CYBERU_backUrl", cyberCookie, 30);
+        setCookie("CYBERU_lastculture", cultureCookie, 1);
+       setCookie("CYBERU_CorpHostAlias", corpMappingCookie, 1);
+
+        function redirectToDefault(e) {
+
+            timeLeft = 10;
+            getXHR(e.src)
+
+        }
+        function Redirect(code) {
+            var returnUrl = getQueryStringCaseSentive(window.location.href, "returnurl") ?? getQueryStringCaseSentive(window.location.href, "relaystate");
+
+            console.log(returnUrl);
+            if (code == 404) {
+                if (window.location.href.indexOf("devpatch") > -1) {
+                    window.location.href = "/devpatch/errror.html"; // if case only for testing on devpatch
+                }
+                else {
+                    window.location.href = "/errror.html";
+                }
+            }
+            else {
+                if (window.location.href.indexOf("devpatch") > -1) {
+                    if (returnUrl !== undefined) {
+                        window.location.href = "/devpatch/default.aspx?PFD=false&retunrurl=" + returnUrl;
+                    }
+                    window.location.href = "/devpatch/default.aspx?PFD=false"; // if case only for testing on devpatch
+                }
+                else {
+
+                    if (returnUrl !== undefined) {
+                        window.location.href = "/default.aspx?PFD=false&retunrurl=" + returnUrl;
+                    }
+                    window.location.href = "/default.aspx?PFD=false";
+                }
+            }
+        }
+        //  document.write("You will be redirected to a new page in 10 seconds");
+
+        function getXHR(scriptLink) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function () {
+                if (this.readyState == 4) {
+                    document.getElementById("notification").style.display = "none";
+                    if (this.status == 404) {
+                        Redirect(this.status);
+                    }
+
+                    else if (this.readyState == 4 && this.status != 200) {
+
+                        document.getElementById("notification").style.display = "block";
+                        ClickHereRedirect();
+                        setTimeout(countdown, 1000);
+                        setTimeout('Redirect(' + this.status + ')', 10000);
+                    }
+                }
+
+            };
+            xhttp.open('GET', scriptLink, true);
+            xhttp.send();
+            //  return this.status;
+        }
+
+
+
+                
+
+
+
+        function countdown() {
+
+            timeLeft = timeLeft - 1;
+            document.getElementById("seconds").innerHTML = String(timeLeft);
+            if (timeLeft > 0) {
+                setTimeout(countdown, 1000);
+            }
+        };
+
+        function ClickHereRedirect() {
+            var returnUrl = getQueryStringCaseSentive(window.location.href, "returnurl") ?? getQueryStringCaseSentive(window.location.href, "relaystate");
+
+            var clickHere = document.getElementById("clickHere");
+            if (window.location.href.indexOf("devpatch") > -1) {
+                clickHere.href = "/devpatch/default.aspx?PFD=false"; // if case only for testing on devpatch
+                if (returnUrl !== undefined) {
+                    clickHere.href = "/devpatch/default.aspx?PFD=false&retunrurl=" + returnUrl;
+                }
+
+            }
+            else {
+                clickHere.href = "/default.aspx?PFD=false";
+                if (returnUrl !== undefined) {
+                    clickHere.href = "/default.aspx?PFD=false&retunrurl=" + returnUrl;
+                }
+
+
+            }
+        }
+
+
+        const getQueryStringCaseSentive = (url, key) => {
+            const vars = [];
+            let hash;
+            const hashes = url.slice(url.indexOf("?") + 1).split("&");
+
+            for (let i = 0; i < hashes.length; i += 1) {
+                hash = hashes[i].split("=");
+                vars.push(hash[0].toLowerCase());
+                vars[hash[0].toLowerCase()] = hash[1];
+            }
+            return vars[key.toLowerCase()];
+        };
+
+
+    </script>
+    
+
+
+
+    <!-- Google Tag Manager -->
+    <script  type="text/javascript">
+        var gtmCode = "";
+        // //debugger;
+        if (gtmCode != null && gtmCode != "") {
+
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || []; w[l].push({
+                    'gtm.start':
+                        new Date().getTime(), event: 'gtm.js'
+                }); var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', gtmCode);
+        }
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <script>
+        let loaderContainer = document.getElementsByClassName('loader-container');
+        let loader = document.getElementsByClassName('loader');
+        let templateContainer = document.getElementsByClassName('templateClassicContainer');
+
+        window.addEventListener('load', function () {
+
+            const checkExistance = setInterval(function () {
+
+                const domElement = document.querySelectorAll('.templateClassicContainer');
+                if (domElement.length) {
+
+                    loaderContainer[0].style.display = 'none';
+
+                    clearInterval(checkExistance);
+                }
+            }, 100);
+
+        });
+
+    </script>
+
+</head>
+<body>
+    <div class="loader-container">
+        <div class="loader"></div>
+    </div>
+
+    <div id="cs-root"></div>
+
+    <script src="https://us.api.csod.com/gts-custom-login-page/V1/Component?componentName=render" onerror="redirectToDefault(this)" type="text/javascript" charset="utf-8"></script>
+
+
+    <div id="notification"
+        style="display: none">
+
+        <div style="position: absolute; top: 25%; left: 30%; text-align: center;">
+
+            <img src='data:image/png;base64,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' />
+            <div style="text-align: left; text-justify: initial">
+
+
+                <h3><b>What happened?</b></h3>
+
+                <h4>The Custom login page that you requested is temporarily down for maintenance.</h4>
+
+                <h3><b>What to do?</b></h3>
+
+                <h4>You will be redirected in <span id="seconds">10</span>  seconds to a standard login page to access your portal.<br />
+                    If you are not automatically redirected, click <b><a id="clickHere">here</a></b>.
+                </h4>
+            </div>
+        </div>
+
+
+    </div>
+    </div>
+
+</body>
+</html>
